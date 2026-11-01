@@ -3,6 +3,9 @@
 --map-syntax "*.astro:TypeScript"
 --map-syntax "*.fish:Fish"
 --map-syntax "*.conf:INI"
+--map-syntax "*.json:JSON"
+--map-syntax "*.yaml:YAML"
+--map-syntax "*.yml:YAML"
 --map-syntax "*.mdx:Markdown"
 --map-syntax "*.css:CSS"
 --map-syntax "*.scss:CSS"
@@ -10,10 +13,19 @@
 --map-syntax ".bashrc:Bash"
 --map-syntax ".zshrc:Zsh"
 --map-syntax ".vimrc:Vim"
---map-syntax ".config/nvim/**/*.lua:Lua"
+--map-syntax "*.lua:Lua"
+--map-syntax "*.py:Python"
+--map-syntax "*.pyi:Python"
+--map-syntax "Pipfile:TOML"
+--map-syntax "*.js:JavaScript"
+--map-syntax "*.mjs:JavaScript"
+--map-syntax "*.cjs:JavaScript"
+--map-syntax "*.vue:HTML"
 
 # Display
 --style="numbers,changes,header-filename,grid"
 --italic-text=always
 --decorations=always
---wrap=never
+--wrap=character
+--terminal-width=-4
+--pager="less -RF"
