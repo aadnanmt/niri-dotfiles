@@ -4,9 +4,22 @@
 ignore-empty-password
 font=JetBrainsMono NF Semibold
 
-# Dimension & Indicator 
-indicator-radius=100
-indicator-thickness=7
+# Tweaks
+screenshots
+effect-scale=0.1
+effect-blur=5x3
+effect-scale=10
+effect-vignette=0.5:0.5
+
+# Clock
+clock
+timestr=%H:%M:%S
+datestr=%a, %d %b
+
+# Dimension & Indicator
+indicator
+indicator-radius=110
+indicator-thickness=6
 
 # Background
 color=050505
@@ -38,3 +51,4 @@ text-wrong-color=f85149
 
 # Other Security Setting
 show-failed-attempts
+clear-password-on-wrong
