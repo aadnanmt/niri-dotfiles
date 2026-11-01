@@ -1,0 +1,4 @@
+switch-events {
+    lid-close { spawn "notify-send" "Rest brayyy" ; }
+    lid-open  { spawn "notify-send" "Yattaa!" "Cuzzz, overclock againnn" ; }
+}

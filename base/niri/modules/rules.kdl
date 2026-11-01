@@ -26,7 +26,7 @@ animations {
     // off
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
+    // slowdown 5.0
 
     // --- Glide preset ---
     workspace-switch {
@@ -75,7 +75,7 @@ window-rule {
     // - host Firefox (app-id is "firefox")
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
+    open-floating false
 }
 
 // Example: block out two password managers from screen capture.
@@ -96,3 +96,5 @@ window-rule {
     geometry-corner-radius 0
     clip-to-geometry true
 }
+
+include "effects.kdl"

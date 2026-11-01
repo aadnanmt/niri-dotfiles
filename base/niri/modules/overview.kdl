@@ -1,4 +1,10 @@
 overview {
-    backdrop-color "#050505"
+    backdrop-color "#000000cc"
     zoom 0.5
 }
+
+layer-rule {
+    match namespace="^awww-daemon$"
+    place-within-backdrop true
+}
+

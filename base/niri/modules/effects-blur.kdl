@@ -1,4 +1,12 @@
 // Rounded corners window
+
+// Global setting blur
+blur {
+    passes 3
+    saturation 1.6
+    offset 2
+}
+
 window-rule {
     geometry-corner-radius 13
     clip-to-geometry true
@@ -10,7 +18,8 @@ window-rule {
     opacity 0.9
     background-effect {
         blur true
-        saturation 1.1
+        noise 0.05
+        xray false
     }
 }
 
@@ -19,8 +28,7 @@ layer-rule {
     opacity 0.9
     background-effect {
         blur true
-        xray true
-        saturation 1.1
+        xray false
     }
 }
 
@@ -29,8 +37,7 @@ layer-rule {
     opacity 0.9
     background-effect {
         blur true
-        xray true
-        saturation 1.1
+        xray false
     }
 }
 
@@ -39,7 +46,6 @@ layer-rule {
     opacity 0.9
     background-effect {
         blur true
-        xray true
-        saturation 1.1
+        xray false
     }
 }
