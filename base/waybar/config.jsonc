@@ -45,8 +45,8 @@
   },
 
   "network": {
-    "format-wifi": "{icon} {signalStrength}%  {bandwidthDownBits}",
-    "format-ethernet": "󰈀  {bandwidthDownBits}",
+    "format-wifi": "{icon} {signalStrength}%  <span font_family='JetBrainsMono Nerd Font'>{bandwidthDownBits:>10}</span>",
+    "format-ethernet": "󰈀  <span font_family='JetBrainsMono Nerd Font'>{bandwidthDownBits:>10}</span>",
     "format-disconnected": "󰤮",
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
     "interval": 3,
