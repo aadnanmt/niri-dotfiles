@@ -3,6 +3,28 @@
 # shellcheck source=scripts/colors.sh
 source "$(dirname "$0")/colors.sh"
 
+# parse flags
+FIX_MODE=false
+for arg in "$@"; do
+  case "$arg" in
+  --fix) FIX_MODE=true ;;
+  --help | -h)
+    echo "Usage: ./scripts/lint.sh [--fix] [--help]"
+    echo "  --fix    Auto-fix formatting issues (runs fmt.sh)"
+    echo "  --help   Show this help"
+    exit 0
+    ;;
+  esac
+done
+
+if [[ "$FIX_MODE" == true ]]; then
+  echo -e "${MAGENTA}==========================================${NC}"
+  echo -e "${MAGENTA}   LINT + FIX${NC}"
+  echo -e "${MAGENTA}==========================================${NC}"
+  "$(dirname "$0")/fmt.sh"
+  echo ""
+fi
+
 echo -e "${MAGENTA}==========================================${NC}"
 echo -e "${MAGENTA}   LINT CHECK${NC}"
 echo -e "${MAGENTA}==========================================${NC}"
@@ -11,7 +33,7 @@ ERRORS=0
 
 # --- shellcheck ---
 echo -e "\n${YELLOW}--- shellcheck ---${NC}"
-if command -v shellcheck >/dev/null; then
+if command -v shellcheck > /dev/null; then
   if find base/ scripts/ -name "*.sh" -exec shellcheck {} +; then
     echo -e "${GREEN}[OK] shellcheck${NC}"
   else
@@ -24,7 +46,7 @@ fi
 
 # shfmt
 echo -e "\n${YELLOW}--- shfmt ---${NC}"
-if command -v shfmt >/dev/null; then
+if command -v shfmt > /dev/null; then
   if find base/ scripts/ -name "*.sh" -exec shfmt -d {} +; then
     echo -e "${GREEN}[OK] shfmt${NC}"
   else
@@ -37,7 +59,7 @@ fi
 
 # niri validate
 echo -e "\n${YELLOW}--- niri validate ---${NC}"
-if command -v niri >/dev/null; then
+if command -v niri > /dev/null; then
   if niri validate -c base/niri/config.kdl; then
     echo -e "${GREEN}[OK] niri${NC}"
   else
@@ -50,7 +72,7 @@ fi
 
 # fish_indent (Fish formatter)
 echo -e "\n${YELLOW}--- fish_indent ---${NC}"
-if command -v fish_indent >/dev/null; then
+if command -v fish_indent > /dev/null; then
   if find base/ -name "*.fish" -exec fish_indent --check {} +; then
     echo -e "${GREEN}[OK] fish_indent${NC}"
   else
