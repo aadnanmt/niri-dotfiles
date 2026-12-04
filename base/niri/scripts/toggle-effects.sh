@@ -30,8 +30,8 @@ fi
 niri msg action load-config-file
 killall dunst 2>/dev/null && dunst &>/dev/null &
 
-# find kitty socket and reload
-KITTY_SOCK=$(find /tmp -maxdepth 1 -name 'kitty-*' -type s 2>/dev/null | head -1)
+# find kitty socket and reload (use XDG_RUNTIME_DIR, user-specific)
+KITTY_SOCK=$(find "${XDG_RUNTIME_DIR:-/tmp}" -maxdepth 1 -name 'kitty-*' -type s 2>/dev/null | head -1)
 if [ -n "$KITTY_SOCK" ]; then
   kitty @ --to="unix:$KITTY_SOCK" load-config 2>/dev/null || pkill -USR1 kitty 2>/dev/null
 else

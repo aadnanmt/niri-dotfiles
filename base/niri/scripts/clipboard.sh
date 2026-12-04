@@ -8,4 +8,5 @@ if pgrep -x "fuzzel" >/dev/null; then
 fi
 
 SELECTED=$(cliphist list | fuzzel --dmenu -p "clipboard" | cliphist decode)
-[ -n "$SELECTED" ] && wl-copy "$SELECTED" && wtype "$SELECTED"
+# Use -- to delimit, validate non-empty
+[ -n "$SELECTED" ] && wl-copy -- "$SELECTED" && wtype -- "$SELECTED"
