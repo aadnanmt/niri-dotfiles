@@ -48,6 +48,19 @@ else
   echo -e "${YELLOW}[SKIP] niri not installed${NC}"
 fi
 
+# fish_indent (Fish formatter)
+echo -e "\n${YELLOW}--- fish_indent ---${NC}"
+if command -v fish_indent >/dev/null; then
+  if find base/ -name "*.fish" -exec fish_indent --check {} +; then
+    echo -e "${GREEN}[OK] fish_indent${NC}"
+  else
+    echo -e "${RED}[FAIL] fish_indent${NC}"
+    ((ERRORS++))
+  fi
+else
+  echo -e "${YELLOW}[SKIP] fish_indent not installed${NC}"
+fi
+
 echo -e "${MAGENTA}==========================================${NC}"
 if [ $ERRORS -eq 0 ]; then
   echo -e "${GREEN}All checks passed!${NC}"
