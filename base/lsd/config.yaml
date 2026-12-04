@@ -31,3 +31,98 @@ no-symlink: false
 total-size: false
 symlink-arrow: ⇒
 hyperlink: never
+
+# == Ignore Globs ==
+# a list of globs to ignore when listing
+ignore-globs:
+  # Dependencies & build artifacts
+  - "node_modules"
+  - ".git"
+  - "target"
+  - ".next"
+  - "dist"
+  - "build"
+  - ".turbo"
+  - ".vercel"
+  - ".netlify"
+  - "vendor"
+  - ".venv"
+  - "venv"
+  - "__pycache__"
+  - "*.egg-info"
+  - ".mypy_cache"
+  - ".pytest_cache"
+  - ".coverage"
+  - "htmlcov"
+  - ".tox"
+  - ".nox"
+  - ".cache"
+  - "cache"
+  - ".parcel-cache"
+  - ".esbuild"
+  - ".webpack"
+  - ".vite"
+  - ".output"
+  - ".nuxt"
+  - ".svelte-kit"
+
+  # Rust/Go
+  - "Cargo.lock"
+  - "go.sum"
+
+  # IDE/Editor
+  - ".idea"
+  - ".vscode"
+  - ".vs"
+  - "*.swp"
+  - "*.swo"
+  - "*~"
+  - ".project"
+  - ".classpath"
+  - ".settings"
+
+  # OS
+  - ".DS_Store"
+  - "Thumbs.db"
+  - "ehthumbs.db"
+  - "Desktop.ini"
+
+  # Logs & temp
+  - "*.log"
+  - "logs"
+  - "tmp"
+  - "temp"
+  - ".tmp"
+
+  # Database
+  - "*.db"
+  - "*.sqlite"
+  - "*.sqlite3"
+
+  # Test coverage
+  - "coverage"
+  - ".nyc_output"
+  - ".eslintcache"
+  - ".stylelintcache"
+
+  # Docker
+  - "Dockerfile*"
+  - "docker-compose*.yml"
+  - ".dockerignore"
+
+  # Terraform
+  - ".terraform"
+  - "*.tfstate"
+  - "*.tfstate.*"
+
+  # Compiled
+  - "*.o"
+  - "*.so"
+  - "*.a"
+  - "*.dylib"
+  - "*.dll"
+  - "*.exe"
+  - "*.class"
+  - "*.jar"
+  - "*.war"
+  - "*.ear"
