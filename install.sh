@@ -5,11 +5,13 @@ source "$REPO_DIR/scripts/colors.sh"
 
 # --- Parse flags ---
 PROFILE="base"
+AUTO_YES=false
 for arg in "$@"; do
   case "$arg" in
   --all) PROFILE="all" ;;
   --base) PROFILE="base" ;;
   --dry-run) DRY_RUN=true ;;
+  --yes | --auto) AUTO_YES=true ;;
   esac
 done
 
@@ -34,27 +36,46 @@ echo -e "\n${YELLOW}--- Phase 1: Paru ---${NC}"
 if ! command -v paru >/dev/null; then
   echo "Installing paru..."
   run sudo pacman -S --needed --noconfirm base-devel
+  # Pin to known-good tag (update when needed)
+  PARU_TAG="v2.0.3"
   run git clone https://aur.archlinux.org/paru.git /tmp/paru
-  (cd /tmp/paru && run makepkg -si --noconfirm)
+  (cd /tmp/paru && git checkout "$PARU_TAG" && run makepkg -si)
 else
   echo -e "${GREEN}[OK] paru${NC}"
 fi
 
+# Helper: install package list with optional auto-confirm
+install_pkglist() {
+  local list_file=$1
+  local label=$2
+  echo "Installing $label packages..."
+  echo "Packages to install:"
+  cat "$list_file"
+  if $AUTO_YES; then
+    echo "Auto-confirm enabled, proceeding..."
+    run paru -S --needed --noconfirm - <"$list_file"
+    return
+  fi
+  read -rp "Proceed with installation? (y/n): " confirm
+  if [[ "$confirm" =~ ^[Yy]$ ]]; then
+    run paru -S --needed - <"$list_file"
+  else
+    echo "Skipping $label packages."
+  fi
+}
+
 # --- Phase 2: Install packages ---
 echo -e "\n${YELLOW}--- Phase 2: Packages ---${NC}"
 if [ -f "$REPO_DIR/pkglist-base.txt" ]; then
-  echo "Installing base packages..."
-  run paru -S --needed --noconfirm - <"$REPO_DIR/pkglist-base.txt"
+  install_pkglist "$REPO_DIR/pkglist-base.txt" "base"
 fi
 
 if [ "$PROFILE" = "all" ]; then
   if [ -f "$REPO_DIR/pkglist-rice.txt" ]; then
-    echo "Installing rice packages..."
-    run paru -S --needed --noconfirm - <"$REPO_DIR/pkglist-rice.txt"
+    install_pkglist "$REPO_DIR/pkglist-rice.txt" "rice"
   fi
   if [ -f "$REPO_DIR/pkglist-dev.txt" ]; then
-    echo "Installing dev packages..."
-    run paru -S --needed --noconfirm - <"$REPO_DIR/pkglist-dev.txt"
+    install_pkglist "$REPO_DIR/pkglist-dev.txt" "dev"
   fi
 fi
 
@@ -67,7 +88,7 @@ for dir in "$REPO_DIR/base/"*/; do
     echo -e "${YELLOW}[DRY]${NC}"
   else
     mkdir -p "$HOME/.config/$name"
-    if cp -r "$dir"* "$HOME/.config/$name/" 2>/dev/null; then
+    if cp -r "$dir/." "$HOME/.config/$name/" 2>/dev/null; then
       echo -e "${GREEN}OK${NC}"
     else
       echo -e "${RED}FAIL${NC}"
@@ -94,7 +115,7 @@ if [ "$PROFILE" = "all" ] && [ -d "$REPO_DIR/rice" ]; then
       echo -e "${YELLOW}[DRY]${NC}"
     else
       mkdir -p "$HOME/.config/$name"
-      if cp -r "$dir"* "$HOME/.config/$name/" 2>/dev/null; then
+      if cp -r "$dir/." "$HOME/.config/$name/" 2>/dev/null; then
         echo -e "${GREEN}OK${NC}"
       else
         echo -e "${RED}FAIL${NC}"
@@ -113,7 +134,7 @@ if [ "$PROFILE" = "all" ] && [ -d "$REPO_DIR/dev" ]; then
       echo -e "${YELLOW}[DRY]${NC}"
     else
       mkdir -p "$HOME/.config/$name"
-      if cp -r "$dir"* "$HOME/.config/$name/" 2>/dev/null; then
+      if cp -r "$dir/." "$HOME/.config/$name/" 2>/dev/null; then
         echo -e "${GREEN}OK${NC}"
       else
         echo -e "${RED}FAIL${NC}"
@@ -130,7 +151,7 @@ if [ -d "$REPO_DIR/Wallpapers" ]; then
     echo -e "${YELLOW}[DRY]${NC}"
   else
     mkdir -p "$HOME/Pictures/Wallpapers"
-    if cp -r "$REPO_DIR/Wallpapers/"* "$HOME/Pictures/Wallpapers/" 2>/dev/null; then
+    if cp -r "$REPO_DIR/Wallpapers/." "$HOME/Pictures/Wallpapers/" 2>/dev/null; then
       echo -e "${GREEN}OK${NC}"
     else
       echo -e "${RED}FAIL${NC}"
