@@ -1,10 +1,16 @@
-# Init fish - source shared env from env.sh (MUST be before fnm)
-source ~/.config/shell/init.fish 2>/dev/null
+# =============================================================================
+# FISH CONFIG
+# =============================================================================
+
+# Load all conf.d/*.fish (order matters: env first)
+for f in ~/.config/fish/conf.d/*.fish
+    source $f
+end
 
 if status is-interactive
     # Starship Prompt
     starship init fish | source
 
-    # Remove greeting fish
+    # Remove greeting
     set -g fish_greeting ""
 end
