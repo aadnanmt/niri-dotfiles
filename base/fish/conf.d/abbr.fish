@@ -72,6 +72,9 @@ abbr -a jlu 'journalctl -u'
 # abbr -a pnx 'pnpm dlx'
 # abbr -a pna 'pnpm add'
 
+# Python
+abbr -a activate 'source .venv/bin/activate.fish'
+
 # Containers (Podman)
 abbr -a pm podman
 abbr -a pmc podman-compose
