@@ -17,6 +17,7 @@ if [[ "$current" == "effects-blur.kdl" ]]; then
   sed -i 's/transparency = .*/transparency = 0/' "$DUNST"
   sed -i 's/background = "#050505[0-9a-f][0-9a-f]"/background = "#050505ff"/' "$FUZZEL"
   sed -i 's/radius = .*/radius = 0/' "$FUZZEL"
+  sed -i 's/selection-radius = .*/selection-radius = 0' "$FUZZEL"
 else
   ln -sf effects-blur.kdl "$LINK"
   mode="blur"
@@ -25,6 +26,7 @@ else
   sed -i 's/transparency = .*/transparency = 80/' "$DUNST"
   sed -i 's/background = "#050505ff"/background = "#050505cc"/' "$FUZZEL"
   sed -i 's/radius = .*/radius = 12/' "$FUZZEL"
+  sed -i 's/selection-radius = .*/selection-radius = 12' "$FUZZEL"
 fi
 
 niri msg action load-config-file
