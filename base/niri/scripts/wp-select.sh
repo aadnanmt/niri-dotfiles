@@ -9,7 +9,7 @@ if pgrep -x "fuzzel" >/dev/null; then
 fi
 
 # list all wallpapers with relative path as display
-WP=$(find "$WPDIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.webp" \) | while read -r f; do echo "${f#"$WPDIR"/}"; done | sort | fuzzel --dmenu -p "Wallpaper")
+WP=$(find "$WPDIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.webp" \) | while read -r f; do echo "${f#"$WPDIR"/}"; done | sort | fuzzel --dmenu -p "󰉏  ")
 
 [[ -z "$WP" ]] && exit 1
 
