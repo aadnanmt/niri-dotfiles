@@ -7,7 +7,7 @@ echo -e "${MAGENTA}==========================================${NC}"
 echo -e "${MAGENTA}   SHELL SELECTION${NC}"
 echo -e "${MAGENTA}==========================================${NC}"
 
-SHELLS=("fish" "zsh" "bash")
+SHELLS=("fish" "bash")
 
 echo -e "Available option:"
 for i in "${!SHELLS[@]}"; do
