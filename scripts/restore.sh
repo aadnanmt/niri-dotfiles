@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # -----------------------------------------------------
 # --- NIRI DOTFILES RESTORE SCRIPT ---
@@ -13,6 +14,12 @@ source "$(dirname "$0")/colors.sh"
 echo -e "${MAGENTA}==========================================${NC}"
 echo -e "${MAGENTA}   NIRI DOTFILES RESTORE INITIATED${NC}"
 echo -e "${MAGENTA}==========================================${NC}"
+
+# Validate TARGET_DIR is absolute and non-empty
+if [[ -z "$TARGET_DIR" || "$TARGET_DIR" != /* ]]; then
+  echo -e "${RED}Error: TARGET_DIR must be an absolute path${NC}"
+  exit 1
+fi
 
 # Check if backup directory exists
 if [ ! -d "$BACKUP_PARENT" ]; then
@@ -49,15 +56,22 @@ fi
 for config_path in "$SELECTED_BACKUP"/*; do
   if [ -d "$config_path" ]; then
     config_name=$(basename "$config_path")
+
+    # Validate config_name - no path traversal
+    if [[ "$config_name" == *..* ]] || [[ "$config_name" == */* ]]; then
+      echo -e "${RED}Skipping invalid config name: $config_name${NC}"
+      continue
+    fi
+
     echo -n "Restoring: $config_name... "
 
     # Ensure target directory exists
     mkdir -p "$TARGET_DIR"
 
-    # Remove exist config folder before restoring
-    rm -rf "${TARGET_DIR:?}/$config_name"
+    # Remove exist config folder before restoring (safe: validated TARGET_DIR and config_name)
+    rm -rf -- "$TARGET_DIR/$config_name:?"
 
-    if cp -r "$config_path" "$TARGET_DIR/" 2>/dev/null; then
+    if cp -r -- "$config_path" "$TARGET_DIR/" 2>/dev/null; then
       echo -e "${GREEN}DONE${NC}"
     else
       echo -e "${RED}FAILED${NC}"
