@@ -102,3 +102,8 @@ abbr -a pmpr 'podman pull'
 abbr -a gst 'git stash'
 abbr -a gstp 'git stash pop'
 abbr -a gstl 'git stash list'
+
+# --- yt-dlp ---
+abbr -a ytv 'yt-dlp --config-location ~/.config/yt-dlp/video.conf'
+abbr -a yta 'yt-dlp --config-location ~/.config/yt-dlp/audio.conf'
+abbr -a ytv1080 'yt-dlp --config-location ~/.config/yt-dlp/video-1080p.conf'
