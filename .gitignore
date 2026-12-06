@@ -1,14 +1,11 @@
-# fish universal variables
-fish_variables
-
-# fisher generate plugin completions
-completions/
-
-# runtime artifacts that can land in ~/.config
-*.log
+# OS / editor
+.DS_Store
+Thumbs.db
 *.swp
+*.swo
 *~
-*.lock
 
-# generated from alias/abbr configs via gen-cheatsheet.sh
-.config/shell/CHEATSHEET.md
+# Backup
+*.backup
+*.bak
+
