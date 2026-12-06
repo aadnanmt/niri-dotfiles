@@ -7,5 +7,5 @@ if pgrep -x "fuzzel" >/dev/null; then
 fi
 
 # Fuzzel emoji picker; extracts data from wofi-emoji, pipes to fuzzel
-EMOJI=$(sed '1,/^### DATA ###$/d' /usr/bin/wofi-emoji | fuzzel --dmenu -p "emoji" | cut -d ' ' -f 1 | tr -d '\n')
+EMOJI=$(sed '1,/^### DATA ###$/d' /usr/bin/wofi-emoji | fuzzel --dmenu -p "󰞅  " | cut -d ' ' -f 1 | tr -d '\n')
 [ -n "$EMOJI" ] && wtype "$EMOJI" && wl-copy "$EMOJI"

@@ -15,7 +15,7 @@ hibernate='Hibernate'
 logout='Logout'
 
 # Power menu logic
-selected=$(echo -e "$lock\n$suspend\n$hibernate\n$logout\n$reboot\n$shutdown" | fuzzel --dmenu --prompt "Power Menu" --width 40 --lines 6)
+selected=$(echo -e "$lock\n$suspend\n$hibernate\n$logout\n$reboot\n$shutdown" | fuzzel --dmenu --prompt "⏻  ")
 
 case $selected in
 "$shutdown")
