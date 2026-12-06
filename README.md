@@ -125,10 +125,6 @@ Then it runs every script in `setup/`. Note: `restore.sh` is interactive.
 git clone https://github.com/SGau89/gvfs.yazi ~/.config/yazi/plugins/gvfs.yazi
 ```
 
-## Cheatsheet
-
-`shell/gen-cheatsheet.sh` makes `CHEATSHEET.md`. It lists all aliases and abbreviations for each shell (POSIX `aliases.sh`, fish `aliases.fish`, fish `abbr.fish`). Run it from `~/.config/shell/` (fish abbr: `cheatgen`). The file is auto-generated and gitignored. Do not edit it by hand.
-
 ## Keybinds
 
 ### Essential
