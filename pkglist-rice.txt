@@ -18,4 +18,3 @@ peaclock
 pipes.sh
 python-mutagen
 yt-dlp
-zsh

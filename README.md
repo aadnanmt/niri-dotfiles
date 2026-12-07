@@ -4,10 +4,10 @@
 
 ## Profiles
 
-| Flag     | What gets deployed                |
-| -------- | --------------------------------- |
-| `--base` | base/ only (WM + shell + editor)  |
-| `--all`  | base/ + dev/ + rice/ (everything) |
+| Flag     | What gets deployed               |
+| -------- | -------------------------------- |
+| `--base` | base/ only (WM + shell + editor) |
+| `--all`  | base/ + rice/ (everything)       |
 
 ## Screenshots
 
@@ -80,8 +80,6 @@
 │   ├── swaylock/
 │   ├── waybar/
 │   └── yazi/
-├── dev/
-│   └── lazygit/
 ├── rice/
 │   ├── cava/
 │   ├── fastfetch/
@@ -95,7 +93,6 @@
 │   ├── peaclock/
 │   └── yt-dlp/
 ├── install.sh
-├── setup/
 ├── Wallpapers/
 ├── pkglist-base.txt
 └── pkglist-rice.txt
@@ -107,7 +104,7 @@
 
 ```bash
 ./install.sh --base            # base/ only (default)
-./install.sh --all             # base/ + dev/ + rice/
+./install.sh --all             # base/ + rice/
 ./install.sh --all --dry-run   # preview everything
 ```
 
@@ -116,7 +113,7 @@ It reads package lists by profile:
 - `pkglist-base.txt` - always installed
 - `pkglist-rice.txt` - install with `--all`
 
-Then it runs every script in `setup/`. Note: `restore.sh` is interactive.
+Then it runs every script in `setup/` if the directory exists. Note: `restore.sh` is interactive.
 
 ### Post-install: Yazi plugins
 

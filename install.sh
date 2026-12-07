@@ -33,7 +33,7 @@ run() {
 
 # --- Phase 1: Install Paru (AUR helper) ---
 echo -e "\n${YELLOW}--- Phase 1: Paru ---${NC}"
-if ! command -v paru > /dev/null; then
+if ! command -v paru >/dev/null; then
   echo "Installing paru..."
   run sudo pacman -S --needed --noconfirm base-devel
   # Pin to known-good tag (update when needed)
@@ -53,12 +53,12 @@ install_pkglist() {
   cat "$list_file"
   if $AUTO_YES; then
     echo "Auto-confirm enabled, proceeding..."
-    run paru -S --needed --noconfirm - < "$list_file"
+    run paru -S --needed --noconfirm - <"$list_file"
     return
   fi
   read -rp "Proceed with installation? (y/n): " confirm
   if [[ "$confirm" =~ ^[Yy]$ ]]; then
-    run paru -S --needed - < "$list_file"
+    run paru -S --needed - <"$list_file"
   else
     echo "Skipping $label packages."
   fi
@@ -74,9 +74,6 @@ if [ "$PROFILE" = "all" ]; then
   if [ -f "$REPO_DIR/pkglist-rice.txt" ]; then
     install_pkglist "$REPO_DIR/pkglist-rice.txt" "rice"
   fi
-  if [ -f "$REPO_DIR/pkglist-dev.txt" ]; then
-    install_pkglist "$REPO_DIR/pkglist-dev.txt" "dev"
-  fi
 fi
 
 # --- Phase 3: Deploy base/ (always) ---
@@ -88,7 +85,7 @@ for dir in "$REPO_DIR/base/"*/; do
     echo -e "${YELLOW}[DRY]${NC}"
   else
     mkdir -p "$HOME/.config/$name"
-    if cp -r "$dir/." "$HOME/.config/$name/" 2> /dev/null; then
+    if cp -r "$dir/." "$HOME/.config/$name/" 2>/dev/null; then
       echo -e "${GREEN}OK${NC}"
     else
       echo -e "${RED}FAIL${NC}"
@@ -115,7 +112,7 @@ if [ "$PROFILE" = "all" ] && [ -d "$REPO_DIR/rice" ]; then
       echo -e "${YELLOW}[DRY]${NC}"
     else
       mkdir -p "$HOME/.config/$name"
-      if cp -r "$dir/." "$HOME/.config/$name/" 2> /dev/null; then
+      if cp -r "$dir/." "$HOME/.config/$name/" 2>/dev/null; then
         echo -e "${GREEN}OK${NC}"
       else
         echo -e "${RED}FAIL${NC}"
@@ -124,26 +121,7 @@ if [ "$PROFILE" = "all" ] && [ -d "$REPO_DIR/rice" ]; then
   done
 fi
 
-# --- Phase 5: Deploy dev/ (all only) ---
-if [ "$PROFILE" = "all" ] && [ -d "$REPO_DIR/dev" ]; then
-  echo -e "\n${YELLOW}--- Phase 5: Deploy dev ---${NC}"
-  for dir in "$REPO_DIR/dev/"*/; do
-    name="$(basename "$dir")"
-    echo -n "dev/$name → ~/.config/$name ... "
-    if $DRY_RUN; then
-      echo -e "${YELLOW}[DRY]${NC}"
-    else
-      mkdir -p "$HOME/.config/$name"
-      if cp -r "$dir/." "$HOME/.config/$name/" 2> /dev/null; then
-        echo -e "${GREEN}OK${NC}"
-      else
-        echo -e "${RED}FAIL${NC}"
-      fi
-    fi
-  done
-fi
-
-# --- Phase 6: Deploy Wallpapers ---
+# --- Phase 5: Deploy Wallpapers ---
 echo -e "\n${YELLOW}--- Phase 6: Wallpapers ---${NC}"
 if [ -d "$REPO_DIR/Wallpapers" ]; then
   echo -n "Wallpapers → ~/Pictures/Wallpapers ... "
@@ -151,7 +129,7 @@ if [ -d "$REPO_DIR/Wallpapers" ]; then
     echo -e "${YELLOW}[DRY]${NC}"
   else
     mkdir -p "$HOME/Pictures/Wallpapers"
-    if cp -r "$REPO_DIR/Wallpapers/." "$HOME/Pictures/Wallpapers/" 2> /dev/null; then
+    if cp -r "$REPO_DIR/Wallpapers/." "$HOME/Pictures/Wallpapers/" 2>/dev/null; then
       echo -e "${GREEN}OK${NC}"
     else
       echo -e "${RED}FAIL${NC}"
@@ -173,7 +151,7 @@ fi
 # --- Phase 8: Fix permissions ---
 echo -e "\n${YELLOW}--- Phase 8: Permissions ---${NC}"
 if ! $DRY_RUN; then
-  find "$HOME/.config/" -name "*.sh" -exec chmod +x {} \; 2> /dev/null
+  find "$HOME/.config/" -name "*.sh" -exec chmod +x {} \; 2>/dev/null
   echo -e "${GREEN}OK${NC}"
 fi
 
