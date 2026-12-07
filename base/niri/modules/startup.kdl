@@ -6,7 +6,6 @@
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "awww-daemon"
 spawn-at-startup "bash" "-c" "$HOME/.config/niri/random-wp.sh"
-spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 spawn-at-startup "dunst"
 spawn-at-startup "waybar"
 
