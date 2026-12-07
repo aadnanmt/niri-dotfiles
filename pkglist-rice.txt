@@ -17,6 +17,5 @@ neo-matrix
 peaclock
 pipes.sh
 python-mutagen
-wofi-emoji
 yt-dlp
 zsh
