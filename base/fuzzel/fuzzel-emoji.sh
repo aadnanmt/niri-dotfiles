@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Toggle logic
-if pgrep -x "fuzzel" > /dev/null; then
+if pgrep -x "fuzzel" >/dev/null; then
   pkill -x "fuzzel"
   exit 0
 fi
@@ -9,7 +9,7 @@ fi
 # self contain emoji picker, no wofi-emoji dependency.
 # each line: EMOJI  DESCRIPTION   (fuzzy-matched by fuzzel)
 EMOJI_DATA=$(
-  cat << 'EMOJI'
+  cat <<'EMOJI'
 😀 grinning face face smile happy joy :D grin
 😃 grinning face with big eyes face happy joy haha :D :) smile funny
 😄 grinning face with smiling eyes face happy joy funny haha laugh like :D :) smile
