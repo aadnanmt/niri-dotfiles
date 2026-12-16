@@ -17,7 +17,7 @@ mkdir -p "$BACKUP_DIR"
 for config in "${CONFIG[@]}"; do
   if [ -d "$SOURCE_DIR/$config" ]; then
     echo -n "Backing up: $config... "
-    if cp -r "$SOURCE_DIR/$config" "$BACKUP_DIR/" 2>/dev/null; then
+    if cp -R "$SOURCE_DIR/$config" "$BACKUP_DIR/" 2>/dev/null; then
       echo -e "${GREEN}DONE${NC}"
     else
       echo -e "${RED}FAILED${NC}"

@@ -71,7 +71,7 @@ for config_path in "$SELECTED_BACKUP"/*; do
     # Remove exist config folder before restoring (safe: validated TARGET_DIR and config_name)
     rm -rf -- "$TARGET_DIR/$config_name:?"
 
-    if cp -r -- "$config_path" "$TARGET_DIR/" 2>/dev/null; then
+    if cp -R -- "$config_path" "$TARGET_DIR/" 2>/dev/null; then
       echo -e "${GREEN}DONE${NC}"
     else
       echo -e "${RED}FAILED${NC}"
